@@ -32,6 +32,8 @@ Export before `npm test`, `npm run dev` or `npm run build`: the exported files a
   - `policy.js`: the MLP.
 - The page itself: `view.js` (three.js), `main.js` (UI) and `assets.js` (loading).
 - `.github/workflows/ci.yml` runs the tests. `pages.yml` exports, tests, builds and deploys to GitHub Pages.
+- `hf/README.md` is the Hugging Face Space card. `scripts/publish_hf_space.sh` publishes the same build to
+  `princep/xlerobot-pingpong` by hand.
 
 ## Rules
 

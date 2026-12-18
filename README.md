@@ -4,7 +4,8 @@ XLeRobot in the browser. Both arms bounce a ping-pong ball each in MuJoCo compil
 mirror-law controller on its own or with the RL residual policy from
 [xlerobot_playground](https://github.com/thingtank-in/xlerobot_playground). Nothing needs installing: open the page.
 
-**[Open the simulation](https://thingtank-in.github.io/xlerobot_web_sim/)**
+**[Open the simulation](https://thingtank-in.github.io/xlerobot_web_sim/)**, or open the same page on Hugging Face:
+[princep/xlerobot-pingpong](https://huggingface.co/spaces/princep/xlerobot-pingpong).
 
 What you can do on the page:
 
@@ -64,6 +65,15 @@ npm run dev                              # http://127.0.0.1:5173
 
 To show a new policy, copy `juggle.onnx` and `juggle.toml` from `xlerobot_playground/experiments/pingpong/policies/`
 into `policies/`, then export again.
+
+## Publishing
+
+- **GitHub Pages:** deployed by `.github/workflows/pages.yml` on every push to `main`.
+- **Hugging Face Space:** a static Space, which is free and needs no server.
+  - Publish it by hand: `uv run xlerobot-web-export && scripts/publish_hf_space.sh`. This needs `hf auth login`.
+  - The script builds with relative paths, uses `hf/README.md` as the Space card, and replaces the old bundles.
+  - It uses the Python API rather than the `hf` CLI. The CLI creates the Space without its SDK, and the Hub then
+    refuses with 402.
 
 ## Licence
 
