@@ -1,0 +1,51 @@
+[build-system]
+requires = ["uv_build>=0.8.19,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "xlerobot-web-sim"
+version = "0.1.0"
+description = "XLeRobot in the browser: MuJoCo WASM, the ping-pong juggler and its RL policy. This package exports the assets."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "PrinceP" }]
+requires-python = ">=3.12, <3.13"
+dependencies = [
+    "xlerobot-playground",
+    "mujoco==3.17.0",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "trimesh>=4.4",
+    "scipy>=1.13",
+    "fast-simplification>=0.1.7",
+]
+
+[project.urls]
+Repository = "https://github.com/thingtank-in/xlerobot_web_sim"
+Playground = "https://github.com/thingtank-in/xlerobot_playground"
+Training = "https://github.com/thingtank-in/xlerobot_rl"
+
+[project.scripts]
+xlerobot-web-export = "xlerobot_web_sim.export:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv.sources]
+# The playground pins xlerobot_rl by its own lock; here both follow main until their first releases.
+xlerobot-playground = { git = "https://github.com/thingtank-in/xlerobot_playground", branch = "main" }
+xlerobot-rl = { git = "https://github.com/thingtank-in/xlerobot_rl", branch = "main" }
+
+[tool.uv.build-backend]
+module-name = "xlerobot_web_sim"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+src = ["src"]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C4", "RUF"]

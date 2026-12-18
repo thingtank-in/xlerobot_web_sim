@@ -1,0 +1,24 @@
+name = "juggle"
+rate_hz = 30.0
+action_history = 2
+trained_delay_frames = [
+    0,
+    1,
+]
+inputs = [
+    { source = "ball_pos", size = 3, scale = 1.0, offset = 0.0, units = "m" },
+    { source = "ball_vel", size = 3, scale = 1.0, offset = 0.0, units = "m/s" },
+    { source = "ball_std", size = 6, scale = 1.0, offset = 0.0, units = "m, m/s" },
+    { source = "ball_age", size = 1, scale = 1.0, offset = 0.0, units = "s" },
+    { source = "landing_dt", size = 1, scale = 1.0, offset = 0.0, units = "s" },
+    { source = "landing_xy", size = 2, scale = 1.0, offset = 0.0, units = "m" },
+    { source = "blade_state", size = 4, scale = 1.0, offset = 0.0, units = "m, -, -, m/s" },
+    { source = "mirror_command", size = 4, scale = 1.0, offset = 0.0, units = "m, -, -, -" },
+    { source = "last_action", size = 6, scale = 1.0, offset = 0.0, units = "normalised" },
+]
+outputs = [
+    "paddle_dz",
+    "paddle_tilt_x",
+    "paddle_tilt_y",
+]
+schema = 1

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XLeRobot ping-pong juggling · MuJoCo in the browser</title>
+    <meta name="description" content="Both XLeRobot arms bounce a ping-pong ball each: a mirror-law controller and an RL residual policy, in MuJoCo compiled to WebAssembly." />
+  </head>
+  <body>
+    <main id="view">
+      <div class="inset-label">head camera</div>
+      <div class="inset-label">left wrist</div>
+      <div class="inset-label">right wrist</div>
+      <div id="loading"><div class="spinner"></div><p id="loading-text">Loading…</p></div>
+    </main>
+    <aside id="panel">
+      <header>
+        <h1>XLeRobot ping-pong</h1>
+        <p class="sub">Juggling in MuJoCo, in your browser</p>
+      </header>
+
+      <section>
+        <h2>Controller</h2>
+        <label class="choice"><input type="radio" name="controller" value="mirror" /> Mirror law</label>
+        <label class="choice"><input type="radio" name="controller" value="rl" checked /> Mirror law + RL policy</label>
+      </section>
+
+      <section>
+        <h2>Ball position from</h2>
+        <label class="choice"><input type="radio" name="source" value="state" /> The simulator (exact)</label>
+        <label class="choice"><input type="radio" name="source" value="synthetic" checked /> Head and wrist cameras, late and noisy</label>
+        <label class="row" id="ghost-row"><input type="checkbox" id="ghost" checked /> Show the tracker's estimate (orange)</label>
+      </section>
+
+      <section>
+        <h2>Conditions</h2>
+        <label class="row"><input type="checkbox" id="randomize" checked /> Random each drop, as in training</label>
+        <label class="slider">Camera latency <output id="latency-out"></output>
+          <input type="range" id="latency" min="70" max="160" step="5" value="130" /></label>
+        <label class="slider">Camera frame rate <output id="fps-out"></output>
+          <input type="range" id="fps" min="18" max="30" step="1" value="24" /></label>
+        <label class="slider">Ball restitution <output id="restitution-out"></output>
+          <input type="range" id="restitution" min="0.78" max="0.9" step="0.01" value="0.85" /></label>
+      </section>
+
+      <section class="buttons">
+        <button id="drop" class="primary">Drop balls <kbd>Space</kbd></button>
+        <button id="pause">Pause</button>
+        <button id="home">View <kbd>V</kbd></button>
+        <label class="speed">Speed
+          <select id="speed"><option value="1" selected>1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select></label>
+      </section>
+
+      <section>
+        <h2>Score <span id="time" class="muted"></span></h2>
+        <table class="stats">
+          <thead><tr><th></th><th>Left</th><th>Right</th></tr></thead>
+          <tbody>
+            <tr><td>Bounces</td><td id="left-bounces">0</td><td id="right-bounces">0</td></tr>
+            <tr><td>Last apex</td><td id="left-apex">–</td><td id="right-apex">–</td></tr>
+            <tr><td></td><td id="left-state">–</td><td id="right-state">–</td></tr>
+          </tbody>
+        </table>
+        <p id="params" class="muted small"></p>
+      </section>
+
+      <footer class="small">
+        <p>Click near a paddle to drop that ball there. Drag to orbit, scroll to zoom.</p>
+        <p>The mirror law alone works from the exact ball state, but drops the ball when it only sees the ball
+          through a camera that is 70–160 ms late. The RL policy was trained to correct for that. Its target is
+          8 cm bounces.</p>
+        <p><a href="https://github.com/thingtank-in/xlerobot_web_sim">Source</a> ·
+          <a href="https://github.com/thingtank-in/xlerobot_playground/tree/main/experiments/pingpong">Experiment</a> ·
+          Apache-2.0</p>
+      </footer>
+    </aside>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

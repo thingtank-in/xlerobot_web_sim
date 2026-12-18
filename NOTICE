@@ -1,0 +1,15 @@
+xlerobot_web_sim
+Copyright 2026 PrinceP and the thingtank-in contributors. Licensed under the Apache License, Version 2.0.
+
+This repository includes or depends on:
+
+- MuJoCo and its JavaScript bindings (@mujoco/mujoco), Apache-2.0, Google DeepMind.
+- three.js, MIT, the three.js authors.
+- The XLeRobot scene from xlerobot_rl (Apache-2.0): the SO-101 arm model, Apache-2.0, TheRobotStudio
+  (SO-ARM100); the MakerMods XLeRobot base and head meshes, Apache-2.0, MakerMods; the paddle mesh, MIT,
+  Samuel Galla and Tim Huber.
+- The juggle controller, environment and policy from xlerobot_playground (Apache-2.0), ported to JavaScript.
+
+The browser-sandbox approach (MuJoCo WASM, a policy run at the control rate in the page, gzipped assets fetched as
+.gzbin and unpacked with DecompressionStream, GitHub Pages deployment) follows Welt-liu's reBot B601-RS ping-pong
+sandbox, https://github.com/Welt-liu/rebot-b601-pingpong (Apache-2.0). No code was copied from it.
